@@ -1,0 +1,229 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>产品列表页面</title>
+    <!-- 引入外部 CSS 文件 -->
+    <link rel="stylesheet" href="./产品查询.css">
+    <link rel="stylesheet" href="../index.css">
+    <script src="产品查询.js"></script>
+    <!-- <link rel="stylesheet" href="HY-1.css"> -->
+    <!-- 引入 Font Awesome 用于图标 -->
+    <!-- <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"> -->
+    <!-- <script src='https://res.gemcoder.com/js/reload.js'></script>
+    <link href="css/fontawesome.css" rel="stylesheet" /> -->
+    <script src='https://cdn.tailwindcss.com'></script>
+    <link rel="stylesheet" href="netlify.toml">
+</head>
+
+<body>
+    <!-- 顶部导航栏 -->
+    <header class="header" id="navbar">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center py-4">
+                <a class="text-2xl font-light tracking-wider" href="HY-1.html">
+                    <!-- <span class="font-medium"> 汇赢 </span>
+            叉车 -->
+                    <img src="../img/logo.png" alt="HYLOGO" style="height: 50px;width: 80px;">
+                </a>
+                <nav class="hidden md:flex space-x-8">
+                    <a class="nav-link text-black hover:text-primary transition-custom" href="../index.html">首页</a>
+                    <a class="nav-link text-black hover:text-primary transition-custom" href="./产品查询.html">产品查询</a>
+                    <a class="nav-link text-black hover:text-primary transition-custom" href="../设计理念.html">设计理念</a>
+                    <a class="nav-link text-black hover:text-primary transition-custom" href="../about-us.html">关于我们</a>
+                    <a class="nav-link text-black hover:text-primary transition-custom"
+                        href="../contact-us.html">联系我们</a>
+                </nav>
+                <div class="flex items-center space-x-4">
+                    <button class="nav-link text-dark hover:text-primary transition-custom">
+                        <i class="fas fa-search text-lg"> </i>
+                    </button>
+                    <button class="nav-link text-dark hover:text-primary transition-custom">
+                        <i class="fas fa-user text-lg"> </i>
+                    </button>
+                    <button class="nav-link text-dark hover:text-primary transition-custom relative">
+                        <i class="fas fa-shopping-bag text-lg"> </i>
+                        <span
+                            class="absolute -top-2 -right-2 bg-primary text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">3</span>
+                    </button>
+                    <button class="md:hidden text-dark hover:text-primary transition-custom" id="mobile-menu-button">
+                        <i class="fas fa-bars text-xl"> </i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div id="sentinel"></div>
+
+    <div class="container-cp">
+        <!-- 左侧边栏 -->
+        <aside class="sidebar">
+            <div class="category-box">
+                <h3>产品分类</h3>
+                <!-- 给 ul 添加 id, 并修改 a 标签 -->
+                <ul class="category-list" id="category-list">
+                    <li><a href="#" class="active" data-category="">全部产品</a></li>
+                    <li><a href="#" data-category="杠杆">杠杆</a></li>
+                    <li><a href="#" data-category="手柄">手柄</a></li>
+                    <li><a href="#" data-category="风扇">风扇</a></li>
+                    <li><a href="#" data-category="驱动轮">驱动轮</a></li>
+                    <li><a href="#" data-category="未分组">未分组</a></li>
+                </ul>
+            </div>
+            <div class="filter-box">
+                <!-- 这里可以放置更详细的筛选，如品牌 -->
+                <ul class="filter-list">
+                    <li><a href="#">小米/罗博洛克/德拉姆</a></li>
+                    <li><a href="#">对于Ecovacs</a></li>
+                    <li><a href="#">对于iRobot</a></li>
+                    <li><a href="#">为了ilife</a></li>
+                    <li><a href="#">对于Eufy</a></li>
+                </ul>
+            </div>
+        </aside>
+
+        <!-- 右侧主内容区 -->
+        <main class="main-content">
+            <!-- 1. 将 h2 替换为搜索表单 -->
+            <div class="content-header">
+                <form id="search-form" class="search-form">
+                    <input type="text" id="search-input" placeholder="按产品名称或编码搜索...">
+                    <button type="submit">搜索</button>
+                </form>
+                <div class="view-switchers">
+                    <i class="fas fa-th-large active"></i> <!-- 网格视图图标 -->
+                    <i class="fas fa-list"></i> <!-- 列表视图图标 -->
+                </div>
+            </div>
+
+            <!-- 产品网格容器 -->
+            <section class="product-grid" id="product-grid">
+                <!-- JavaScript 将会在这里动态生成产品卡片 -->
+            </section>
+
+            <!-- 2. 在产品网格下方添加分页控制容器 -->
+            <div id="pagination-controls" class="pagination-controls">
+                <!-- 分页按钮将由 JavaScript 动态生成 -->
+            </div>
+        </main>
+    </div>
+
+    <!-- 引入外部 JavaScript 文件 -->
+    <!-- <script src="script.js"></script> -->
+    <footer class="bg-dark text-white pt-16 pb-8">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
+                <div>
+                    <h3 class="text-2xl font-light tracking-wider mb-6">
+                        <span class="font-light text-white"> 汇赢 </span>
+                        叉车
+                    </h3>
+                    <p class="text-gray-400 mb-6">
+                        以创新科技驱动，为您提供安全、高效、可靠的物料搬运解决方案，助力您的业务腾飞。
+                    </p>
+                    <div class="flex space-x-4">
+                        <a class="text-gray-400 hover:text-white transition-custom" href="javascript:void(0);">
+                            <i class="fab fa-linkedin"> </i>
+                        </a>
+                        <a class="text-gray-400 hover:text-white transition-custom" href="javascript:void(0);">
+                            <i class="fab fa-youtube"> </i>
+                        </a>
+                        <a class="text-gray-400 hover:text-white transition-custom" href="javascript:void(0);">
+                            <i class="fab fa-twitter"> </i>
+                        </a>
+                        <a class="text-gray-400 hover:text-white transition-custom" href="javascript:void(0);">
+                            <i class="fab fa-wechat"> </i>
+                        </a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="text-lg font-medium mb-6 text-white">快速链接</h4>
+                    <ul class="space-y-3">
+                        <li>
+                            <a class="text-gray-400 hover:text-white transition-custom"
+                                href="javascript:void(0);">首页</a>
+                        </li>
+                        <li>
+                            <a class="text-gray-400 hover:text-white transition-custom"
+                                href="javascript:void(0);">产品查询</a>
+                        </li>
+                        <li>
+                            <a class="text-gray-400 hover:text-white transition-custom"
+                                href="javascript:void(0);">技术优势</a>
+                        </li>
+                        <li>
+                            <a class="text-gray-400 hover:text-white transition-custom"
+                                href="javascript:void(0);">品牌故事</a>
+                        </li>
+                        <li>
+                            <a class="text-gray-400 hover:text-white transition-custom"
+                                href="javascript:void(0);">联系我们</a>
+                        </li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-medium mb-6 text-white">客户服务</h4>
+                    <ul class="space-y-3">
+                        <li>
+                            <a class="text-gray-400 hover:text-white transition-custom"
+                                href="javascript:void(0);">售后服务</a>
+                        </li>
+                        <li>
+                            <a class="text-gray-400 hover:text-white transition-custom"
+                                href="javascript:void(0);">配件与维修</a>
+                        </li>
+                        <li>
+                            <a class="text-gray-400 hover:text-white transition-custom"
+                                href="javascript:void(0);">常见问题</a>
+                        </li>
+                        <li>
+                            <a class="text-gray-400 hover:text-white transition-custom"
+                                href="javascript:void(0);">操作手册</a>
+                        </li>
+                        <li>
+                            <a class="text-gray-400 hover:text-white transition-custom"
+                                href="javascript:void(0);">隐私政策</a>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-medium mb-6 text-white" id="contact-us-section">联系我们</h4>
+                    <ul class="space-y-3">
+                        <li class="flex items-start">
+                            <i class="fas fa-map-marker-alt text-primary mt-1 mr-3"> </i>
+                            <span class="text-gray-400">
+                                广东省广州市增城区新塘镇夏浦村环保一路一号铺面汇赢叉车
+                            </span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-phone text-primary mr-3"> </i>
+                            <span class="text-gray-400"> 400-123-4567 </span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-envelope text-primary mr-3"> </i>
+                            <span class="text-gray-400"> sales@beijiaochache.com </span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-clock text-primary mr-3"> </i>
+                            <span class="text-gray-400"> 周一至周六 8:30-18:00 </span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 pt-8 mt-8 text-center text-gray-500 text-sm">
+                <p>© 2023 汇赢叉车. 保留所有权利.</p>
+            </div>
+        </div>
+    </footer>
+    <button
+        class="fixed bottom-8 right-8 bg-primary text-white w-12 h-12 flex items-center justify-center rounded-full shadow-lg opacity-0 invisible transition-all duration-300 hover:bg-primary/90"
+        id="back-to-top">
+        <i class="fas fa-chevron-up"> </i>
+    </button>
+</body>
+
+</html>

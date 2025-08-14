@@ -1,0 +1,237 @@
+/* --- 全局和基础样式 --- */
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    margin: 0;
+    background-color: #f9f9f9;
+    color: #333;
+}
+
+/* --- 页面主容器 (Flexbox 布局) --- */
+.page-container {
+    display: flex;
+    /* 启用 flex 布局 */
+    max-width: 1200px;
+    margin: 100px auto;
+    /* 页面居中，并与上下保持间距 */
+    padding: 0 15px;
+    gap: 30px;
+    /* 左侧和右侧的间距 */
+    align-items: flex-start;
+    /* 顶部对齐 */
+}
+
+/* --- 左侧主内容区 --- */
+.main-content-left {
+    flex: 1;
+    /* 占据所有剩余空间 */
+}
+
+/* --- 分类组样式 --- */
+.category-group {
+    margin-bottom: 50px;
+    /* 每个大分类之间的间距 */
+}
+
+.category-group h2 {
+    font-size: 24px;
+    font-weight: 600;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #e0e0e0;
+}
+
+/* --- 项目网格 (Grid 布局) --- */
+.item-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    /* 创建一个三列的等宽网格 */
+    gap: 20px;
+    /* 网格项目之间的间距 */
+}
+
+/* --- 单个项目卡片样式 --- */
+.item-card {
+    display: block;
+    /* 让 <a> 标签表现得像一个块级元素 */
+    background-color: #fff;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    overflow: hidden;
+    /* 隐藏超出圆角的部分 */
+    text-decoration: none;
+    /* 去掉链接下划线 */
+    color: inherit;
+    /* 继承父元素的文字颜色 */
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+}
+
+.item-card:hover {
+    transform: translateY(-5px);
+    /* 鼠标悬停时向上移动 */
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+.item-card img {
+    width: 100%;
+    /* 图片宽度占满卡片 */
+    height: auto;
+    /* 高度自动 */
+    display: block;
+    /* 消除图片底部的空白 */
+}
+
+.item-card h3 {
+    padding: 15px;
+    margin: 0;
+    font-size: 16px;
+    font-weight: 500;
+    text-align: center;
+}
+
+/* --- 右侧固定的侧边栏 --- */
+.sidebar-right {
+    flex-basis: 320px;
+    /* 定义基础宽度 */
+    flex-shrink: 0;
+    /* 防止被压缩 */
+    position: sticky;
+    /* 关键属性：实现粘性定位 */
+    top: 100px;
+    /* 当滚动到距离视口顶部 100px 时开始固定 */
+}
+
+/* --- 联系我们卡片样式 --- */
+.contact-us-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 30px;
+    min-height: 400px;
+    /* 最小高度 */
+    background-color: #fff;
+    border: 2px solid red;
+    /* 按照你的示意图使用红色边框 */
+    border-radius: 8px;
+    text-decoration: none;
+    color: inherit;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.contact-us-card:hover {
+    background-color: #ffeaea;
+}
+
+.contact-us-card h2 {
+    color: red;
+    font-size: 28px;
+    margin-top: 0;
+    margin-bottom: 15px;
+}
+
+.contact-us-card p {
+    margin: 5px 0;
+    font-size: 16px;
+    color: #555;
+}
+
+.contact-us-card .contact-info {
+    margin-top: 30px;
+    border-top: 1px solid #eee;
+    padding-top: 30px;
+}
+
+.horizontal-scroll-wrapper {
+    position: relative;
+}
+
+
+/* 2. 真正的滚动区域 */
+.scroll-container {
+    overflow-x: auto;
+    /* 关键：允许横向滚动 */
+    overflow-y: hidden;
+    scroll-behavior: smooth;
+    /* 让滚动变得平滑 */
+    -ms-overflow-style: none;
+    /* IE 和 Edge */
+    scrollbar-width: none;
+    /* Firefox */
+}
+
+/* 隐藏 Chrome, Safari 和 Opera 的滚动条 */
+.scroll-container::-webkit-scrollbar {
+    display: none;
+}
+
+/* --- 调整 .item-grid 的样式以适应横向滚动 --- */
+.item-grid {
+    display: flex;
+    /* 改为 flex 布局 */
+    flex-wrap: nowrap;
+    /* 关键：禁止换行 */
+    gap: 20px;
+    padding-bottom: 10px;
+    /* 给下方留出一点空间，避免阴影被裁切 */
+}
+
+/* --- 调整 .item-card 的样式 --- */
+.item-card {
+    flex: 0 0 calc(33.333% - 14px);
+    /* 让每个卡片占据大约1/3的宽度，并减去gap的影响 */
+    min-width: 120px;
+    max-width: 1200px;
+    /* 设置一个最小宽度，防止在小屏幕上被过度压缩 */
+}
+
+
+/* --- 左右箭头按钮样式 --- */
+.scroll-button {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    /* 垂直居中 */
+    z-index: 10;
+    width: 40px;
+    height: 40px;
+    background-color: rgba(255, 255, 255, 0.9);
+    border: 1px solid #ddd;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 20px;
+    font-weight: bold;
+    color: #333;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    transition: background-color 0.2s, opacity 0.3s;
+    opacity: 0;
+    /* 默认隐藏 */
+}
+
+.horizontal-scroll-wrapper:hover .scroll-button {
+    opacity: 1;
+    /* 鼠标悬停在整个区域时显示按钮 */
+}
+
+.scroll-button.prev {
+    left: -20px;
+    /* 定位在左侧 */
+}
+
+.scroll-button.next {
+    right: -20px;
+    /* 定位在右侧 */
+}
+
+.scroll-button:hover {
+    background-color: white;
+}
+
+.scroll-button:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+}

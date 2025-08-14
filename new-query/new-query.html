@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>产品中心</title>
+    <!-- 引入新的 CSS 文件 -->
+    <link rel="stylesheet" href="new-query.css">
+    <!-- 也可以继续使用通用的头部和尾部样式 -->
+    <link rel="stylesheet" href="../index.css">
+    <script src='https://cdn.tailwindcss.com'></script>
+
+</head>
+
+<body>
+    <header class="fixed w-full top-0 z-50 transition-all duration-300 bg-transparent" id="navbar">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center py-4">
+                <!-- 顶部导航栏 (可以复用之前的) -->
+                <a class="text-2xl font-light tracking-wider" href="../index.html">
+                    <!-- <span class="font-medium"> 汇赢 </span>
+                    叉车 -->
+                    <img src="../img/logo.png" alt="HYLOGO" style="height: 50px;width: 80px;">
+                </a>
+                <nav class="hidden md:flex space-x-8">
+                    <a class="nav-link text-black hover:text-primary transition-custom" href="../index.html">首页</a>
+                    <a class="nav-link text-black hover:text-primary transition-custom" href="./new-query.html">产品查询</a>
+                    <a class="nav-link text-black hover:text-primary transition-custom" href="../设计理念.html">设计理念</a>
+                    <a class="nav-link text-black hover:text-primary transition-custom" href="../about-us.html">关于我们</a>
+                    <a class="nav-link text-black hover:text-primary transition-custom" href="../about-us.html">联系我们</a>
+                </nav>
+                <div class="flex items-center space-x-4">
+                    <button class="nav-link text-dark hover:text-primary transition-custom">
+                        <i class="fas fa-search text-lg"> </i>
+                    </button>
+                    <button class="nav-link text-dark hover:text-primary transition-custom">
+                        <i class="fas fa-user text-lg"> </i>
+                    </button>
+                    <button class="nav-link text-dark hover:text-primary transition-custom relative">
+                        <i class="fas fa-shopping-bag text-lg"> </i>
+                        <span
+                            class="absolute -top-2 -right-2 bg-primary text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">3</span>
+                    </button>
+                    <button class="md:hidden text-dark hover:text-primary transition-custom" id="mobile-menu-button">
+                        <i class="fas fa-bars text-xl"> </i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div class="md:hidden hidden bg-white shadow-lg absolute w-full" id="mobile-menu">
+            <div class="container mx-auto px-4 py-3 space-y-3">
+                <a class="block py-2 text-dark hover:text-primary transition-custom" href="HY-1.html">首页</a>
+                <a class="block py-2 text-dark hover:text-primary transition-custom" href="产品查询.html">产品查询</a>
+                <a class="block py-2 text-dark hover:text-primary transition-custom" href="设计理念.html">设计理念</a>
+                <a class="block py-2 text-dark hover:text-primary transition-custom" href="about-us.html">关于我们</a>
+                <a class="block py-2 text-dark hover:text-primary transition-custom" href="javascript:void(0);">联系我们</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 主页面容器 -->
+    <div class="page-container">
+        <!-- 左侧内容区 -->
+        <main class="main-content-left">
+            <!-- 分类组 1: 属具 -->
+            <section class="category-group">
+                <h2>油管</h2>
+
+                <div class="item-grid">
+                    <!-- 你可以在这里循环生成你的产品卡片 -->
+                    <a href="#" class="item-card">
+                        <img src="../img/1/油管/31A61-04100.jpg" alt="属具 1">
+                        <h3>31A61-04100</h3>
+                    </a>
+                    <a href="#" class="item-card">
+                        <img src="../img/1/油管/YM129901-59510.jpg" alt="属具 2">
+                        <h3>YM129901-59510</h3>
+                    </a>
+                    <a href="#" class="item-card">
+                        <img src="../img/1/油管/23761-UC020.jpg" alt="属具 3">
+                        <h3>23761-UC020</h3>
+                    </a>
+                </div>
+            </section>
+
+            <!-- 分类组 2: 附件 -->
+            <section class="category-group">
+                <h2>电气零件</h2>
+                <div class="horizontal-scroll-wrapper">
+                    <!-- 2. 添加左箭头按钮 -->
+                    <button class="scroll-button prev" aria-label="上一页">&lt;</button>
+                    <!-- 3. 这是真正的滚动区域 -->
+                    <div class="scroll-container">
+                        <!-- 4. item-grid 现在放在滚动区域内部 -->
+                        <div class="item-grid">
+                            <a href="#" class="item-card">
+                                <img src="../img/1/电气零件/3095404000.jpg" alt="附件 1">
+                                <h3>3095404000</h3>
+                            </a>
+                            <a href="#" class="item-card">
+                                <img src="../img/1/电气零件/7915492622.jpg" alt="附件 2">
+                                <h3>7915492622</h3>
+                            </a>
+                            <a href="#" class="item-card">
+                                <img src="../img/1/电气零件/7915498510.jpg" alt="附件 3">
+                                <h3>7915498510</h3>
+                            </a>
+                            <a href="#" class="item-card">
+                                <img src="../img/1/电气零件/7918911729.jpg" alt="附件 3">
+                                <h3>7918911729</h3>
+                            </a>
+                            <a href="#" class="item-card">
+                                <img src="../img/1/电气零件/7919040015.jpg" alt="附件 3">
+                                <h3>7919040015</h3>
+                            </a>
+                            <a href="#" class="item-card">
+                                <img src="../img/1/电气零件/7915492101.jpg" alt="车型 4">
+                                <h3>7915492101</h3>
+                            </a>
+                            <a href="#" class="item-card">
+                                <img src="../img/1/电气零件/7919040041 .jpg" alt="车型 4">
+                                <h3>7919040041</h3>
+                            </a>
+                        </div>
+                    </div>
+                    <button class="scroll-button next" aria-label="下一页">&gt;</button>
+                </div>
+            </section>
+
+            <!-- 分类组 3: 车型 -->
+            <section class="category-group">
+                <h2>刹车零件</h2>
+                <div class="horizontal-scroll-wrapper">
+                    <!-- 2. 添加左箭头按钮 -->
+                    <button class="scroll-button prev" aria-label="上一页">&lt;</button>
+                    <!-- 3. 这是真正的滚动区域 -->
+                    <div class="scroll-container">
+                        <div class="item-grid">
+                            <a href="#" class="item-card">
+                                <img src="../img/1/刹车零件/3355170601.jpg" alt="车型 1">
+                                <h3>3355170601</h3>
+                            </a>
+                            <a href="#" class="item-card">
+                                <img src="../img/1/刹车零件/0009934641.jpg" alt="车型 2">
+                                <h3>0009934641</h3>
+                            </a>
+                            <a href="#" class="item-card">
+                                <img src="../img/1/刹车零件/11318501103.jpg" alt="车型 3">
+                                <h3>11318501103</h3>
+                            </a>
+                            <a href="#" class="item-card">
+                                <img src="../img/1/刹车零件/44221-88665-71.jpg" alt="车型 4">
+                                <h3>44221-88665-71</h3>
+                            </a>
+                        </div>
+                    </div>
+                    <button class="scroll-button next" aria-label="下一页">&gt;</button>
+                </div>
+            </section>
+
+            <!-- 分类组 4: 产品类型 -->
+            <section class="category-group">
+                <h2>前轴和后轴零件</h2>
+                <div class="horizontal-scroll-wrapper">
+                    <!-- 2. 添加左箭头按钮 -->
+                    <button class="scroll-button prev" aria-label="上一页">&lt;</button>
+                    <!-- 3. 这是真正的滚动区域 -->
+                    <div class="scroll-container">
+                        <div class="item-grid">
+                            <a href="#" class="item-card">
+                                <img src="../img/1/前后轴/43753-23321-71.jpg" alt="类型 1">
+                                <h3>43753-23321-71</h3>
+                            </a>
+                            <a href="#" class="item-card">
+                                <img src="../img/1/前后轴/43753-33240-71.jpg" alt="类型 2">
+                                <h3>43753-33240-71</h3>
+                            </a>
+                            <a href="#" class="item-card">
+                                <img src="../img/1/前后轴/43821-20540-71.jpg" alt="类型 3">
+                                <h3>43821-20540-71</h3>
+                            </a>
+                            <a href="#" class="item-card">
+                                <img src="../img/1/前后轴/91B43-10500.jpg" alt="类型 3">
+                                <h3>91B43-10500</h3>
+                            </a>
+                        </div>
+                    </div>
+                    <button class="scroll-button next" aria-label="下一页">&gt;</button>
+                </div>
+            </section>
+
+            <section class="category-group">
+                <h2>叉车过滤器</h2>
+                <div class="item-grid">
+                    <a href="#" class="item-card">
+                        <img src="../img/1/过滤/0009830525.jpg" alt="类型 1">
+
+                        <h3>0009830525</h3>
+                    </a>
+                    <a href="#" class="item-card">
+                        <img src="../img/1/过滤/54022225017.jpg" alt="类型 2">
+                        <h3>54022225017</h3>
+                    </a>
+
+                </div>
+            </section>
+            <section class="category-group">
+                <h2>电子零件</h2>
+                <div class="item-grid">
+                    <a href="#" class="item-card">
+                        <img src="../img/1/电子零件/7917415511.jpg" alt="类型 1">
+                        <h3>产品类型 1</h3>
+                    </a>
+                    <a href="#" class="item-card">
+                        <img src="../img/1/电子零件/7917415538.jpg" alt="类型 2">
+                        <h3>产品类型 2</h3>
+                    </a>
+                </div>
+            </section>
+            <section class="category-group">
+                <h2>油封零件</h2>
+                <div class="item-grid">
+                    <a href="#" class="item-card">
+                        <img src="../img/1/油封零件/32599-26610-71.jpg" alt="类型 1">
+                        <h3>32599-26610-71</h3>
+                    </a>
+                    <a href="#" class="item-card">
+                        <img src="../img/1/油封零件/43754-23440-71.jpg" alt="类型 2">
+                        <h3>43754-23440-71</h3>
+                    </a>
+                </div>
+            </section>
+        </main>
+
+        <!-- 右侧固定的侧边栏 -->
+        <aside class="sidebar-right">
+            <!-- 整个模块是一个链接，你可以在这里填充跳转到联系我们页面的链接 -->
+            <a href="../about-us.html" class="contact-us-card">
+                <h2>联系我们</h2>
+                <p>获取报价或寻求帮助</p>
+                <div class="contact-info">
+                    <p>电话: 400-123-4567</p>
+                    <p>邮箱: sales@example.com</p>
+                </div>
+            </a>
+        </aside>
+    </div>
+
+    <!-- 页脚 (可以复用之前的) -->
+    <footer class="bg-dark text-white pt-16 pb-8">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
+                <div>
+                    <h3 class="text-2xl font-light tracking-wider mb-6">
+                        <span class="font-light text-white"> 汇赢 </span>
+                        叉车
+                    </h3>
+                    <p class="text-gray-400 mb-6">
+                        以创新科技驱动，为您提供安全、高效、可靠的物料搬运解决方案，助力您的业务腾飞。
+                    </p>
+                    <div class="flex space-x-4">
+                        <a class="text-gray-400 hover:text-white transition-custom" href="javascript:void(0);">
+                            <i class="fab fa-linkedin"> </i>
+                        </a>
+                        <a class="text-gray-400 hover:text-white transition-custom" href="javascript:void(0);">
+                            <i class="fab fa-youtube"> </i>
+                        </a>
+                        <a class="text-gray-400 hover:text-white transition-custom" href="javascript:void(0);">
+                            <i class="fab fa-twitter"> </i>
+                        </a>
+                        <a class="text-gray-400 hover:text-white transition-custom" href="javascript:void(0);">
+                            <i class="fab fa-wechat"> </i>
+                        </a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="text-lg font-medium mb-6 text-white">快速链接</h4>
+                    <ul class="space-y-3">
+                        <li>
+                            <a class="text-gray-400 hover:text-white transition-custom"
+                                href="javascript:void(0);">首页</a>
+                        </li>
+                        <li>
+                            <a class="text-gray-400 hover:text-white transition-custom"
+                                href="javascript:void(0);">产品查询</a>
+                        </li>
+                        <li>
+                            <a class="text-gray-400 hover:text-white transition-custom"
+                                href="javascript:void(0);">技术优势</a>
+                        </li>
+                        <li>
+                            <a class="text-gray-400 hover:text-white transition-custom"
+                                href="javascript:void(0);">品牌故事</a>
+                        </li>
+                        <li>
+                            <a class="text-gray-400 hover:text-white transition-custom"
+                                href="javascript:void(0);">联系我们</a>
+                        </li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-medium mb-6 text-white">客户服务</h4>
+                    <ul class="space-y-3">
+                        <li>
+                            <a class="text-gray-400 hover:text-white transition-custom"
+                                href="javascript:void(0);">售后服务</a>
+                        </li>
+                        <li>
+                            <a class="text-gray-400 hover:text-white transition-custom"
+                                href="javascript:void(0);">配件与维修</a>
+                        </li>
+                        <li>
+                            <a class="text-gray-400 hover:text-white transition-custom"
+                                href="javascript:void(0);">常见问题</a>
+                        </li>
+                        <li>
+                            <a class="text-gray-400 hover:text-white transition-custom"
+                                href="javascript:void(0);">操作手册</a>
+                        </li>
+                        <li>
+                            <a class="text-gray-400 hover:text-white transition-custom"
+                                href="javascript:void(0);">隐私政策</a>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-medium mb-6 text-white" id="contact-us-section">联系我们</h4>
+                    <ul class="space-y-3">
+                        <li class="flex items-start">
+                            <i class="fas fa-map-marker-alt text-primary mt-1 mr-3"> </i>
+                            <span class="text-gray-400">
+                                广东省广州市增城区新塘镇夏浦村环保一路一号铺面汇赢叉车
+                            </span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-phone text-primary mr-3"> </i>
+                            <span class="text-gray-400"> 400-123-4567 </span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-envelope text-primary mr-3"> </i>
+                            <span class="text-gray-400"> sales@beijiaochache.com </span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-clock text-primary mr-3"> </i>
+                            <span class="text-gray-400"> 周一至周六 8:30-18:00 </span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 pt-8 mt-8 text-center text-gray-500 text-sm">
+                <p>© 2023 汇赢叉车. 保留所有权利.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="new-query.js"></script>
+    <script src="../index.js"></script>
+
+</body>
+
+</html>

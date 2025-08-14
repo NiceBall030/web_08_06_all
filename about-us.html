@@ -1,0 +1,775 @@
+﻿<html lang='zh-CN'>
+
+<head>
+  <meta charset='UTF-8' />
+  <meta name='viewport' content='width=device-width, initial-scale=1.0' />
+  <title>鍏充簬鎴戜滑</title>
+  <!-- <script src='https://res.gemcoder.com/js/reload.js'></script> -->
+  <script src='https://cdn.tailwindcss.com'></script>
+  <!-- <link href="css/fontawesome.css" rel="stylesheet" /> -->
+  <script>tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#1E40AF',
+            // 娣辫摑鑹蹭綔涓轰富鑹茶皟锛屼唬琛ㄤ笓涓氬拰淇′换
+            secondary: '#F97316',
+            // 姗欒壊浣滀负杈呭姪鑹诧紝浠ｈ〃娲诲姏鍜岃�屽姩鍔�
+            dark: '#1E293B',
+            light: '#F8FAFC'
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    };</script>
+  <style type='text/tailwindcss'>
+    @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .text-shadow {
+                text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            }
+            .transition-custom {
+                transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            }
+            .bg-gradient-blue {
+                background: linear-gradient(135deg, #1E40AF 0%, #3B82F6 100%);
+            }
+        }
+    </style>
+</head>
+
+<body class='font-sans bg-gray-50 text-dark'>
+  <!-- 瀵艰埅鏍� -->
+  <header class="fixed w-full top-0 z-50 transition-all duration-300 bg-white" id="navbar">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center py-4">
+        <a class="text-2xl font-light tracking-wider" href="HY-1.html">
+          <!-- <span class="font-medium"> 姹囪耽 </span>
+                  鍙夎溅 -->
+          <img src="img/logo.png" alt="HYLOGO" style="height: 50px;width: 80px;">
+        </a>
+        <nav class="hidden md:flex space-x-8">
+          <a class="nav-link text-dark hover:text-primary transition-custom" href="index.html">棣栭〉</a>
+          <a class="nav-link text-black hover:text-primary transition-custom"
+            href="./new-query/new-query.html">浜у搧鏌ヨ��</a>
+          <a class="nav-link text-dark hover:text-primary transition-custom" href="璁捐�＄悊蹇�.html">璁捐�＄悊蹇�</a>
+          <a class="nav-link text-dark hover:text-primary transition-custom" href="about-us.html">鍏充簬鎴戜滑</a>
+          <a class="nav-link text-dark hover:text-primary transition-custom" href="#contact-us-section">鑱旂郴鎴戜滑</a>
+        </nav>
+        <div class="flex items-center space-x-4">
+          <button class="nav-link text-dark hover:text-primary transition-custom">
+            <i class="fas fa-search text-lg"> </i>
+          </button>
+          <button class="nav-link text-dark hover:text-primary transition-custom">
+            <i class="fas fa-user text-lg"> </i>
+          </button>
+          <button class="nav-link text-dark hover:text-primary transition-custom relative">
+            <i class="fas fa-shopping-bag text-lg"> </i>
+            <span
+              class="absolute -top-2 -right-2 bg-primary text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">3</span>
+          </button>
+          <button class="md:hidden text-dark hover:text-primary transition-custom" id="mobile-menu-button">
+            <i class="fas fa-bars text-xl"> </i>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="md:hidden hidden bg-white shadow-lg absolute w-full" id="mobile-menu">
+      <div class="container mx-auto px-4 py-3 space-y-3">
+        <a class="block py-2 text-dark hover:text-primary transition-custom" href="HY-1.html">棣栭〉</a>
+        <a class="nav-link text-black hover:text-primary transition-custom"
+          href="./new-query/new-query.html">浜у搧鏌ヨ��</a>
+        <a class="block py-2 text-dark hover:text-primary transition-custom" href="javascript:void(0);">璁捐�＄悊蹇�</a>
+        <a class="block py-2 text-dark hover:text-primary transition-custom" href="about-us.html">鍏充簬鎴戜滑</a>
+        <a class="block py-2 text-dark hover:text-primary transition-custom" href="javascript:void(0);">鑱旂郴鎴戜滑</a>
+      </div>
+    </div>
+  </header>
+  <!-- 鑻遍泟鍖哄煙 -->
+  <section class='pt-16 md:pt-20 bg-gradient-to-r from-primary/5 to-blue-50' data-ytoriginindex='1' data-ytindex='1'>
+    <div class='container mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-20'>
+      <div class='text-center max-w-3xl mx-auto'>
+        <h1 class='text-3xl md:text-4xl lg:text-5xl font-bold text-dark mb-4 leading-tight'>
+          鍏充簬姹囪耽鍙夎溅
+        </h1>
+        <p class='text-lg md:text-xl text-gray-600 mb-8'>
+          涓撲笟鍙夎溅闆朵欢渚涘簲鍟嗭紝涓烘偍鎻愪緵楂樺搧璐ㄧ殑鍙夎溅閰嶄欢鍜屽畬鍠勭殑鍞�鍚庢湇鍔�
+        </p>
+        <div class='flex flex-wrap justify-center gap-4'>
+          <a href='javascript:void(0);'
+            class='bg-white hover:bg-gray-50 text-primary border border-primary px-6 py-3 rounded-md transition-custom shadow-sm hover:shadow-md flex items-center'>
+            <i class='fas fa-phone-alt mr-2'></i>鑱旂郴鎴戜滑
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- 鍏�鍙哥畝浠� -->
+  <section class='py-16 md:py-24 bg-white' data-ytoriginindex='2' data-ytindex='2'>
+    <div class='container mx-auto px-4 sm:px-6 lg:px-8'>
+      <div class='flex flex-col lg:flex-row items-center gap-12'>
+        <div class='lg:w-1/2'>
+          <div class='relative'>
+            <div class='absolute -top-4 -left-4 w-64 h-64 bg-primary/10 rounded-lg -z-10'>
+            </div>
+            <img
+              src='https://design.gemcoder.com/staticResource/echoAiSystemImages/d42f83447cffeb4c43203f4b1c2510ba.png'
+              alt='姹囪耽鍙夎溅闆朵欢浠撳簱' class='w-full h-auto rounded-lg shadow-xl object-cover' loading='lazy' />
+            <div class='absolute -bottom-6 -right-6 bg-white p-4 rounded-lg shadow-lg max-w-xs'>
+              <div class='flex items-center'>
+                <div class='bg-primary/10 p-3 rounded-full mr-4'>
+                  <i class='fas fa-award text-primary text-xl'>
+                  </i>
+                </div>
+                <div>
+                  <p class='text-sm text-gray-500'>
+                    琛屼笟缁忛獙
+                  </p>
+                  <p class='text-2xl font-bold text-primary'>
+                    15+ 骞�
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class='lg:w-1/2'>
+          <div class='mb-6'>
+            <span class='text-primary font-semibold'>
+              鍏充簬鎴戜滑
+            </span>
+            <h2 class='text-3xl md:text-4xl font-bold mt-2 mb-6'>
+              涓撲笟鍙夎溅闆朵欢渚涘簲鍟�
+            </h2>
+            <div class='h-1 w-20 bg-secondary rounded-full mb-8'>
+            </div>
+          </div>
+          <p class='text-gray-600 mb-6 leading-relaxed'>
+            姹囪耽鍙夎溅鎴愮珛浜�2008骞达紝鏄�涓€瀹朵笓涓氫粠浜嬪弶杞﹂厤浠剁爺鍙戙€佺敓浜с€侀攢鍞�鍙婃湇鍔＄殑缁煎悎鎬т紒涓氥€傛垜浠�鑷村姏浜庝负瀹㈡埛鎻愪緵楂樺搧璐ㄧ殑鍙夎溅闆朵欢鍜屽畬鍠勭殑鍞�鍚庢湇鍔★紝甯�鍔╁�㈡埛闄嶄綆璁惧�囩淮鎶ゆ垚鏈�锛屾彁楂樿繍钀ユ晥鐜囥€�
+          </p>
+          <p class='text-gray-600 mb-8 leading-relaxed'>
+            缁忚繃15骞寸殑鍙戝睍锛屽叕鍙稿凡寤虹珛璧疯�嗙洊鍏ㄥ浗鐨勯攢鍞�缃戠粶鍜屾湇鍔′綋绯伙紝涓庡浗鍐呭�栧�氬�剁煡鍚嶅弶杞﹀埗閫犲晢淇濇寔鐫€闀挎湡绋冲畾鐨勫悎浣滃叧绯汇€傛垜浠�鐨勪骇鍝佹兜鐩栧弶杞﹀彂鍔ㄦ満閰嶄欢銆佹恫鍘嬬郴缁熼厤浠躲€佷紶鍔ㄧ郴缁熼厤浠躲€佺數姘旂郴缁熼厤浠剁瓑澶氫釜绯诲垪锛屽叡璁℃暟鍗冪�嶄骇鍝併€�
+          </p>
+          <div class='grid grid-cols-2 gap-6 mb-8'>
+            <div class='flex items-start'>
+              <div class='bg-primary/10 p-2 rounded-full mr-4 mt-1'>
+                <i class='fas fa-check text-primary'>
+                </i>
+              </div>
+              <div>
+                <h3 class='font-semibold text-lg mb-1'>
+                  鍝佽川淇濊瘉
+                </h3>
+                <p class='text-gray-600 text-sm'>
+                  涓ユ牸鐨勮川閲忔帶鍒朵綋绯伙紝纭�淇濅骇鍝佽川閲�
+                </p>
+              </div>
+            </div>
+            <div class='flex items-start'>
+              <div class='bg-primary/10 p-2 rounded-full mr-4 mt-1'>
+                <i class='fas fa-truck-fast text-primary'>
+                </i>
+              </div>
+              <div>
+                <h3 class='font-semibold text-lg mb-1'>
+                  蹇�閫熼厤閫�
+                </h3>
+                <p class='text-gray-600 text-sm'>
+                  鍏ㄥ浗浠撳偍甯冨眬锛岀‘淇濆強鏃堕€佽揪
+                </p>
+              </div>
+            </div>
+            <div class='flex items-start'>
+              <div class='bg-primary/10 p-2 rounded-full mr-4 mt-1'>
+                <i class='fas fa-users text-primary'>
+                </i>
+              </div>
+              <div>
+                <h3 class='font-semibold text-lg mb-1'>
+                  涓撲笟鍥㈤槦
+                </h3>
+                <p class='text-gray-600 text-sm'>
+                  缁忛獙涓板瘜鐨勬妧鏈�鍥㈤槦鎻愪緵涓撲笟鏀�鎸�
+                </p>
+              </div>
+            </div>
+            <div class='flex items-start'>
+              <div class='bg-primary/10 p-2 rounded-full mr-4 mt-1'>
+                <i class='fas fa-handshake text-primary'>
+                </i>
+              </div>
+              <div>
+                <h3 class='font-semibold text-lg mb-1'>
+                  璇氫俊缁忚惀
+                </h3>
+                <p class='text-gray-600 text-sm'>
+                  浠ュ�㈡埛涓轰腑蹇冿紝璇氫俊涓烘湰
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- 鍏�鍙告効鏅� -->
+  <section class='py-16 md:py-24 bg-gradient-blue text-white' data-ytoriginindex='3' data-ytindex='3'>
+    <div class='container mx-auto px-4 sm:px-6 lg:px-8'>
+      <div class='text-center max-w-3xl mx-auto mb-16'>
+        <span class='text-white/80 font-semibold'>
+          鎴戜滑鐨勬効鏅�
+        </span>
+        <h2 class='text-3xl md:text-4xl font-bold mt-2 mb-6'>
+          鎴愪负鍙夎溅閰嶄欢琛屼笟鐨勯�嗗�艰€�
+        </h2>
+        <div class='h-1 w-20 bg-white/50 rounded-full mx-auto'>
+        </div>
+      </div>
+      <div class='grid grid-cols-1 md:grid-cols-3 gap-8'>
+        <div
+          class='bg-white/10 backdrop-blur-sm p-8 rounded-xl hover:bg-white/15 transition-custom transform hover:-translate-y-1'>
+          <div class='bg-white/20 w-16 h-16 rounded-full flex items-center justify-center mb-6'>
+            <i class='fas fa-eye text-2xl'>
+            </i>
+          </div>
+          <h3 class='text-xl font-bold mb-4'>
+            浼佷笟鎰挎櫙
+          </h3>
+          <p class='text-white/80 leading-relaxed'>
+            鎴愪负鍥藉唴棰嗗厛鐨勫弶杞﹂厤浠朵緵搴斿晢锛屼负瀹㈡埛鎻愪緵涓€绔欏紡鐨勫弶杞﹂厤浠惰В鍐虫柟妗堬紝鎵撻€犺�屼笟鐭ュ悕鍝佺墝銆�
+          </p>
+        </div>
+        <div
+          class='bg-white/10 backdrop-blur-sm p-8 rounded-xl hover:bg-white/15 transition-custom transform hover:-translate-y-1'>
+          <div class='bg-white/20 w-16 h-16 rounded-full flex items-center justify-center mb-6'>
+            <i class='fas fa-compass text-2xl'>
+            </i>
+          </div>
+          <h3 class='text-xl font-bold mb-4'>
+            浼佷笟浣垮懡
+          </h3>
+          <p class='text-white/80 leading-relaxed'>
+            閫氳繃鎻愪緵楂樺搧璐ㄧ殑鍙夎溅閰嶄欢鍜屼笓涓氱殑鎶€鏈�鏈嶅姟锛屽府鍔╁�㈡埛闄嶄綆璁惧�囩淮鎶ゆ垚鏈�锛屾彁楂樿繍钀ユ晥鐜囥€�
+          </p>
+        </div>
+        <div
+          class='bg-white/10 backdrop-blur-sm p-8 rounded-xl hover:bg-white/15 transition-custom transform hover:-translate-y-1'>
+          <div class='bg-white/20 w-16 h-16 rounded-full flex items-center justify-center mb-6'>
+            <i class='fas fa-heart text-2xl'>
+            </i>
+          </div>
+          <h3 class='text-xl font-bold mb-4'>
+            鏍稿績浠峰€艰��
+          </h3>
+          <p class='text-white/80 leading-relaxed'>
+            璇氫俊銆佷笓涓氥€佸垱鏂般€佸叡璧�銆備互瀹㈡埛涓轰腑蹇冿紝浠ヨ川閲忎负鐢熷懡锛屼互鍒涙柊涓哄姩鍔涳紝瀹炵幇澶氭柟鍏辫耽銆�
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- 鍙戝睍鍘嗙▼ -->
+  <section class='py-16 md:py-24 bg-white' data-ytoriginindex='4' data-ytindex='4'>
+    <div class='container mx-auto px-4 sm:px-6 lg:px-8'>
+      <div class='text-center max-w-3xl mx-auto mb-16'>
+        <span class='text-primary font-semibold'>
+          鍙戝睍鍘嗙▼
+        </span>
+        <h2 class='text-3xl md:text-4xl font-bold mt-2 mb-6'>
+          姹囪耽鍙夎溅鐨勬垚闀胯冻杩�
+        </h2>
+        <div class='h-1 w-20 bg-secondary rounded-full mx-auto'>
+        </div>
+      </div>
+      <div class='relative'>
+        <!-- 鏃堕棿绾� -->
+        <div class='hidden md:block absolute left-1/2 transform -translate-x-1/2 h-full w-1 bg-gray-200'>
+        </div>
+        <!-- 鏃堕棿绾垮唴瀹� -->
+        <div class='space-y-12 md:space-y-0'>
+          <!-- 2008骞� -->
+          <div class='md:flex items-center'>
+            <div class='md:w-1/2 md:pr-12 md:text-right mb-8 md:mb-0'>
+              <div class='inline-block md:ml-auto'>
+                <span class='text-primary font-semibold'>
+                  2008骞�
+                </span>
+                <h3 class='text-2xl font-bold mt-1 mb-3'>
+                  鍏�鍙告垚绔�
+                </h3>
+                <p class='text-gray-600'>
+                  姹囪耽鍙夎溅鍦ㄤ笂娴锋�ｅ紡鎴愮珛锛屽紑濮嬩粠浜嬪弶杞﹂厤浠剁殑閿€鍞�涓氬姟锛屽垵鏈熶富瑕佹湇鍔′簬鍗庝笢鍦板尯瀹㈡埛銆�
+                </p>
+              </div>
+            </div>
+            <div
+              class='hidden md:block absolute left-1/2 transform -translate-x-1/2 w-6 h-6 rounded-full bg-primary border-4 border-white z-10'>
+            </div>
+            <div class='md:w-1/2 md:pl-12'>
+              <div class='hidden md:block'>
+                <img
+                  src='https://design.gemcoder.com/staticResource/echoAiSystemImages/ad9a6600d7aa76424c20d0bf35430901.png'
+                  alt='2008骞村叕鍙告垚绔�' class='rounded-lg shadow-lg w-full h-auto object-cover' loading='lazy' />
+              </div>
+            </div>
+          </div>
+          <!-- 2012骞� -->
+          <div class='md:flex items-center'>
+            <div class='md:w-1/2 md:pr-12 order-2 md:order-1'>
+              <div class='hidden md:block'>
+                <img
+                  src='https://design.gemcoder.com/staticResource/echoAiSystemImages/f85805c07805a8132841637696c1ef91.png'
+                  alt='2012骞翠笟鍔℃墿寮�' class='rounded-lg shadow-lg w-full h-auto object-cover' loading='lazy' />
+              </div>
+            </div>
+            <div
+              class='hidden md:block absolute left-1/2 transform -translate-x-1/2 w-6 h-6 rounded-full bg-primary border-4 border-white z-10'>
+            </div>
+            <div class='md:w-1/2 md:pl-12 md:text-left mb-8 md:mb-0 order-1 md:order-2'>
+              <div class='inline-block md:mr-auto'>
+                <span class='text-primary font-semibold'>
+                  2012骞�
+                </span>
+                <h3 class='text-2xl font-bold mt-1 mb-3'>
+                  涓氬姟鎵╁紶
+                </h3>
+                <p class='text-gray-600'>
+                  鍏�鍙镐笟鍔¤�勬ā鎵╁ぇ锛屽湪骞垮窞銆佸寳浜�璁剧珛鍒嗗叕鍙革紝寮€濮嬮潰鍚戝叏鍥藉�㈡埛鎻愪緵鏈嶅姟锛屼骇鍝佺�嶇被澧炲姞鍒�500浣欑�嶃€�
+                </p>
+              </div>
+            </div>
+          </div>
+          <!-- 2016骞� -->
+          <div class='md:flex items-center'>
+            <div class='md:w-1/2 md:pr-12 md:text-right mb-8 md:mb-0'>
+              <div class='inline-block md:ml-auto'>
+                <span class='text-primary font-semibold'>
+                  2016骞�
+                </span>
+                <h3 class='text-2xl font-bold mt-1 mb-3'>
+                  鐢熶骇鍩哄湴寤烘垚
+                </h3>
+                <p class='text-gray-600'>
+                  鍏�鍙稿湪姹熻嫃寤烘垚鑷�宸辩殑鐢熶骇鍩哄湴锛屽紑濮嬭嚜涓荤爺鍙戠敓浜ч儴鍒嗗弶杞﹂厤浠讹紝瀹炵幇浜嗕粠璐告槗鍨嬪悜鐢熶骇璐告槗鍨嬩紒涓氱殑杞�鍨嬨€�
+                </p>
+              </div>
+            </div>
+            <div
+              class='hidden md:block absolute left-1/2 transform -translate-x-1/2 w-6 h-6 rounded-full bg-primary border-4 border-white z-10'>
+            </div>
+            <div class='md:w-1/2 md:pl-12'>
+              <div class='hidden md:block'>
+                <img
+                  src='https://design.gemcoder.com/staticResource/echoAiSystemImages/7cc480a9cc3a88a8a3abd2d241ffb1ab.png'
+                  alt='2016骞寸敓浜у熀鍦板缓鎴�' class='rounded-lg shadow-lg w-full h-auto object-cover' loading='lazy' />
+              </div>
+            </div>
+          </div>
+          <!-- 2020骞� -->
+          <div class='md:flex items-center'>
+            <div class='md:w-1/2 md:pr-12 order-2 md:order-1'>
+              <div class='hidden md:block'>
+                <img
+                  src='https://design.gemcoder.com/staticResource/echoAiSystemImages/246c50bb3be84a1426f1d5e9a2a64634.png'
+                  alt='2020骞寸數鍟嗗钩鍙颁笂绾�' class='rounded-lg shadow-lg w-full h-auto object-cover' loading='lazy' />
+              </div>
+            </div>
+            <div
+              class='hidden md:block absolute left-1/2 transform -translate-x-1/2 w-6 h-6 rounded-full bg-primary border-4 border-white z-10'>
+            </div>
+            <div class='md:w-1/2 md:pl-12 md:text-left mb-8 md:mb-0 order-1 md:order-2'>
+              <div class='inline-block md:mr-auto'>
+                <span class='text-primary font-semibold'>
+                  2020骞�
+                </span>
+                <h3 class='text-2xl font-bold mt-1 mb-3'>
+                  鐢靛晢骞冲彴涓婄嚎
+                </h3>
+                <p class='text-gray-600'>
+                  鍏�鍙歌嚜涓荤爺鍙戠殑鐢靛晢骞冲彴姝ｅ紡涓婄嚎锛屽疄鐜颁簡绾夸笂绾夸笅涓€浣撳寲閿€鍞�妯″紡锛屽�㈡埛鍙�浠ラ€氳繃骞冲彴鐩存帴涓嬪崟閲囪喘銆�
+                </p>
+              </div>
+            </div>
+          </div>
+          <!-- 2023骞� -->
+          <div class='md:flex items-center'>
+            <div class='md:w-1/2 md:pr-12 md:text-right'>
+              <div class='inline-block md:ml-auto'>
+                <span class='text-primary font-semibold'>
+                  2023骞�
+                </span>
+                <h3 class='text-2xl font-bold mt-1 mb-3'>
+                  鍝佺墝鍗囩骇
+                </h3>
+                <p class='text-gray-600'>
+                  鍏�鍙稿畬鎴愬搧鐗屾垬鐣ュ崌绾э紝鎺ㄥ嚭鑷�鏈夊搧鐗岀郴鍒椾骇鍝侊紝浜у搧绉嶇被瓒呰繃3000绉嶏紝鏈嶅姟瀹㈡埛瓒呰繃5000瀹讹紝鎴愪负琛屼笟鐭ュ悕浼佷笟銆�
+                </p>
+              </div>
+            </div>
+            <div
+              class='hidden md:block absolute left-1/2 transform -translate-x-1/2 w-6 h-6 rounded-full bg-primary border-4 border-white z-10'>
+            </div>
+            <div class='md:w-1/2 md:pl-12'>
+              <div class='hidden md:block'>
+                <img
+                  src='https://design.gemcoder.com/staticResource/echoAiSystemImages/b63fe9bc0285dfb7aeb4957366948ef6.png'
+                  alt='2023骞村搧鐗屽崌绾�' class='rounded-lg shadow-lg w-full h-auto object-cover' loading='lazy' />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- 璧勮川璁よ瘉 -->
+  <section class='py-16 md:py-20 bg-white' data-ytparentvalue='extra-3bu7ohxan' data-ytoriginindex='5' data-ytindex='5'>
+    <div class='container mx-auto px-4 sm:px-6 lg:px-8'>
+      <div class='text-center max-w-3xl mx-auto mb-12'>
+        <h2 class='text-2xl md:text-3xl font-bold mb-4'>
+          璧勮川璁よ瘉
+        </h2>
+        <p class='text-gray-600'>
+          鎴戜滑鎷ユ湁澶氶」琛屼笟璧勮川璁よ瘉锛岀‘淇濅骇鍝佽川閲忓拰鏈嶅姟姘村钩
+        </p>
+      </div>
+      <div class='grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6 md:gap-8'>
+        <div class='bg-gray-50 p-6 rounded-lg flex items-center justify-center h-24 hover:shadow-md transition-custom'>
+          <img src='https://design.gemcoder.com/staticResource/echoAiSystemImages/72d24685bec89667c70cb060b3d29199.png'
+            alt='ISO9001璁よ瘉' class='max-h-12 opacity-70 hover:opacity-100 transition-custom' loading='lazy' />
+        </div>
+        <div class='bg-gray-50 p-6 rounded-lg flex items-center justify-center h-24 hover:shadow-md transition-custom'>
+          <img src='https://design.gemcoder.com/staticResource/echoAiSystemImages/cfa8dfca4a46de3ce6f6e1bd0a038e80.png'
+            alt='CE璁よ瘉' class='max-h-12 opacity-70 hover:opacity-100 transition-custom' loading='lazy' />
+        </div>
+        <div class='bg-gray-50 p-6 rounded-lg flex items-center justify-center h-24 hover:shadow-md transition-custom'>
+          <img src='https://design.gemcoder.com/staticResource/echoAiSystemImages/6120c763c5dc4e4ef0ec3692aa9fd1fe.png'
+            alt='CCC璁よ瘉' class='max-h-12 opacity-70 hover:opacity-100 transition-custom' loading='lazy' />
+        </div>
+        <div class='bg-gray-50 p-6 rounded-lg flex items-center justify-center h-24 hover:shadow-md transition-custom'>
+          <img src='https://design.gemcoder.com/staticResource/echoAiSystemImages/0eb917b212321eddd52c8cb79cb27819.png'
+            alt='SGS璁よ瘉' class='max-h-12 opacity-70 hover:opacity-100 transition-custom' loading='lazy' />
+        </div>
+        <div class='bg-gray-50 p-6 rounded-lg flex items-center justify-center h-24 hover:shadow-md transition-custom'>
+          <img src='https://design.gemcoder.com/staticResource/echoAiSystemImages/88320a7094d8d4e2afaab08480aa1aa6.png'
+            alt='ISO14001璁よ瘉' class='max-h-12 opacity-70 hover:opacity-100 transition-custom' loading='lazy' />
+        </div>
+        <div class='bg-gray-50 p-6 rounded-lg flex items-center justify-center h-24 hover:shadow-md transition-custom'>
+          <img src='https://design.gemcoder.com/staticResource/echoAiSystemImages/de451be2ccab4e164ac2518ad2cb8a4d.png'
+            alt='楂樻柊鎶€鏈�浼佷笟' class='max-h-12 opacity-70 hover:opacity-100 transition-custom' loading='lazy' />
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- 鑱旂郴鎴戜滑 -->
+  <section class='py-16 md:py-24 bg-white' data-ytoriginindex='7' data-ytindex='7'>
+    <div class='container mx-auto px-4 sm:px-6 lg:px-8'>
+      <div class='bg-gradient-blue rounded-2xl overflow-hidden shadow-xl'>
+        <div class='grid grid-cols-1 lg:grid-cols-2'>
+          <div class='p-8 md:p-12 lg:p-16 text-white'>
+            <h2 class='text-3xl md:text-4xl font-bold mb-6'>
+              鑱旂郴鎴戜滑
+            </h2>
+            <p class='mb-8 text-white/80'>
+              濡傛灉鎮ㄥ�规垜浠�鐨勪骇鍝佸拰鏈嶅姟鏈変换浣曠枒闂�锛屾�㈣繋闅忔椂鑱旂郴鎴戜滑锛屾垜浠�灏嗙��璇氫负鎮ㄦ湇鍔°€�
+            </p>
+            <div class='space-y-6 mb-8'>
+              <div class='flex items-start'>
+                <div class='bg-white/20 p-3 rounded-full mr-4'>
+                  <i class='fas fa-map-marker-alt'>
+                  </i>
+                </div>
+                <div>
+                  <h3 class='text-lg font-semibold mb-1'>
+                    鍏�鍙稿湴鍧€
+                  </h3>
+                  <p class='text-white/80'>
+                    涓婃捣甯傛郸涓滄柊鍖哄紶姹熼珮绉戞妧鍥�鍖虹�戣嫅璺�88鍙�
+                  </p>
+                </div>
+              </div>
+              <div class='flex items-start'>
+                <div class='bg-white/20 p-3 rounded-full mr-4'>
+                  <i class='fas fa-phone-alt'>
+                  </i>
+                </div>
+                <div>
+                  <h3 class='text-lg font-semibold mb-1'>
+                    鑱旂郴鐢佃瘽
+                  </h3>
+                  <p class='text-white/80'>
+                    400-888-9999
+                  </p>
+                </div>
+              </div>
+              <div class='flex items-start'>
+                <div class='bg-white/20 p-3 rounded-full mr-4'>
+                  <i class='fas fa-envelope'>
+                  </i>
+                </div>
+                <div>
+                  <h3 class='text-lg font-semibold mb-1'>
+                    鐢靛瓙閭�绠�
+                  </h3>
+                  <p class='text-white/80'>
+                    info@huiyingforklift.com
+                  </p>
+                </div>
+              </div>
+              <div class='flex items-start'>
+                <div class='bg-white/20 p-3 rounded-full mr-4'>
+                  <i class='fas fa-clock'>
+                  </i>
+                </div>
+                <div>
+                  <h3 class='text-lg font-semibold mb-1'>
+                    宸ヤ綔鏃堕棿
+                  </h3>
+                  <p class='text-white/80'>
+                    鍛ㄤ竴鑷冲懆浜�: 9:00 - 18:00
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div class='flex space-x-4'>
+              <a href='javascript:void(0);' class='bg-white/20 hover:bg-white/30 p-3 rounded-full transition-custom'>
+                <i class='fab fa-weixin'>
+                </i>
+              </a>
+              <a href='javascript:void(0);' class='bg-white/20 hover:bg-white/30 p-3 rounded-full transition-custom'>
+                <i class='fab fa-weibo'>
+                </i>
+              </a>
+              <a href='javascript:void(0);' class='bg-white/20 hover:bg-white/30 p-3 rounded-full transition-custom'>
+                <i class='fab fa-linkedin'>
+                </i>
+              </a>
+            </div>
+          </div>
+          <div class='bg-white p-8 md:p-12 lg:p-16'>
+            <h3 class='text-2xl font-bold mb-6'>
+              鍙戦€佽��浠�
+            </h3>
+            <form>
+              <div class='grid grid-cols-1 sm:grid-cols-2 gap-6 mb-6'>
+                <div>
+                  <label for='name' class='block text-gray-700 mb-2'>
+                    濮撳悕
+                  </label>
+                  <input type='text' id='name'
+                    class='w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-custom'
+                    placeholder='璇疯緭鍏ユ偍鐨勫�撳悕' />
+                </div>
+                <div>
+                  <label for='phone' class='block text-gray-700 mb-2'>
+                    鐢佃瘽
+                  </label>
+                  <input type='tel' id='phone'
+                    class='w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-custom'
+                    placeholder='璇疯緭鍏ユ偍鐨勭數璇�' />
+                </div>
+              </div>
+              <div class='mb-6'>
+                <label for='company' class='block text-gray-700 mb-2'>
+                  鍏�鍙稿悕绉�
+                </label>
+                <input type='text' id='company'
+                  class='w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-custom'
+                  placeholder='璇疯緭鍏ユ偍鐨勫叕鍙稿悕绉�' />
+              </div>
+              <div class='mb-6'>
+                <label for='message' class='block text-gray-700 mb-2'>
+                  鐣欒█鍐呭��
+                </label>
+                <textarea id='message' rows='4'
+                  class='w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-custom'
+                  placeholder='璇疯緭鍏ユ偍鐨勭暀瑷€鍐呭��'>
+        </textarea>
+              </div>
+              <button type='submit'
+                class='w-full bg-primary hover:bg-primary/90 text-white py-3 px-6 rounded-lg transition-custom shadow-md hover:shadow-lg font-medium'>
+                鎻愪氦璇�浠�
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- 椤佃剼 -->
+  <footer class="bg-dark text-white pt-16 pb-8">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
+        <div>
+          <h3 class="text-2xl font-light tracking-wider mb-6">
+            <span class="font-light text-white"> 姹囪耽 </span>
+            鍙夎溅
+          </h3>
+          <p class="text-gray-400 mb-6">
+            浠ュ垱鏂扮�戞妧椹卞姩锛屼负鎮ㄦ彁渚涘畨鍏ㄣ€侀珮鏁堛€佸彲闈犵殑鐗╂枡鎼�杩愯В鍐虫柟妗堬紝鍔╁姏鎮ㄧ殑涓氬姟鑵鹃�炪€�
+          </p>
+          <div class="flex space-x-4">
+            <a class="text-gray-400 hover:text-white transition-custom" href="javascript:void(0);">
+              <i class="fab fa-linkedin"> </i>
+            </a>
+            <a class="text-gray-400 hover:text-white transition-custom" href="javascript:void(0);">
+              <i class="fab fa-youtube"> </i>
+            </a>
+            <a class="text-gray-400 hover:text-white transition-custom" href="javascript:void(0);">
+              <i class="fab fa-twitter"> </i>
+            </a>
+            <a class="text-gray-400 hover:text-white transition-custom" href="javascript:void(0);">
+              <i class="fab fa-wechat"> </i>
+            </a>
+          </div>
+        </div>
+        <div>
+          <h4 class="text-lg font-medium mb-6 text-white">蹇�閫熼摼鎺�</h4>
+          <ul class="space-y-3">
+            <li>
+              <a class="text-gray-400 hover:text-white transition-custom" href="javascript:void(0);">棣栭〉</a>
+            </li>
+            <li>
+              <a class="text-gray-400 hover:text-white transition-custom" href="javascript:void(0);">浜у搧鏌ヨ��</a>
+            </li>
+            <li>
+              <a class="text-gray-400 hover:text-white transition-custom" href="javascript:void(0);">鎶€鏈�浼樺娍</a>
+            </li>
+            <li>
+              <a class="text-gray-400 hover:text-white transition-custom" href="javascript:void(0);">鍝佺墝鏁呬簨</a>
+            </li>
+            <li>
+              <a class="text-gray-400 hover:text-white transition-custom" href="javascript:void(0);">鑱旂郴鎴戜滑</a>
+            </li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-lg font-medium mb-6 text-white">瀹㈡埛鏈嶅姟</h4>
+          <ul class="space-y-3">
+            <li>
+              <a class="text-gray-400 hover:text-white transition-custom" href="javascript:void(0);">鍞�鍚庢湇鍔�</a>
+            </li>
+            <li>
+              <a class="text-gray-400 hover:text-white transition-custom" href="javascript:void(0);">閰嶄欢涓庣淮淇�</a>
+            </li>
+            <li>
+              <a class="text-gray-400 hover:text-white transition-custom" href="javascript:void(0);">甯歌�侀棶棰�</a>
+            </li>
+            <li>
+              <a class="text-gray-400 hover:text-white transition-custom" href="javascript:void(0);">鎿嶄綔鎵嬪唽</a>
+            </li>
+            <li>
+              <a class="text-gray-400 hover:text-white transition-custom" href="javascript:void(0);">闅愮�佹斂绛�</a>
+              </a>
+            </li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-lg font-medium mb-6 text-white" id="contact-us-section">鑱旂郴鎴戜滑</h4>
+          <ul class="space-y-3">
+            <li class="flex items-start">
+              <i class="fas fa-map-marker-alt text-primary mt-1 mr-3"> </i>
+              <span class="text-gray-400">
+                骞夸笢鐪佸箍宸炲競澧炲煄鍖烘柊濉橀晣澶忔郸鏉戠幆淇濅竴璺�涓€鍙烽摵闈㈡眹璧㈠弶杞�
+              </span>
+            </li>
+            <li class="flex items-center">
+              <i class="fas fa-phone text-primary mr-3"> </i>
+              <span class="text-gray-400"> 400-123-4567 </span>
+            </li>
+            <li class="flex items-center">
+              <i class="fas fa-envelope text-primary mr-3"> </i>
+              <span class="text-gray-400"> sales@beijiaochache.com </span>
+            </li>
+            <li class="flex items-center">
+              <i class="fas fa-clock text-primary mr-3"> </i>
+              <span class="text-gray-400"> 鍛ㄤ竴鑷冲懆鍏� 8:30-18:00 </span>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="border-t border-gray-800 pt-8 mt-8 text-center text-gray-500 text-sm">
+        <p>漏 2023 姹囪耽鍙夎溅. 淇濈暀鎵€鏈夋潈鍒�.</p>
+      </div>
+    </div>
+  </footer>
+  <!-- 杩斿洖椤堕儴鎸夐挳 -->
+  <button id='back-to-top'
+    class='fixed bottom-6 right-6 bg-primary hover:bg-primary/90 text-white w-12 h-12 rounded-full flex items-center justify-center shadow-lg opacity-0 invisible transition-all duration-300 z-50'
+    data-ytoriginindex='9' data-ytindex='9'>
+    <i class='fas fa-arrow-up'>
+    </i>
+  </button>
+  <!-- JavaScript -->
+  <script>// 椤甸潰鍔犺浇鏃跺垵濮嬪寲
+    document.addEventListener('DOMContentLoaded', function () {
+      // 绉诲姩绔�鑿滃崟鍒囨崲
+      var mobileMenuButton = document.getElementById('mobile-menu-button');
+      var mobileMenu = document.getElementById('mobile-menu');
+      mobileMenuButton.addEventListener('click', function () {
+        mobileMenu.classList.toggle('hidden');
+      });
+
+      // 瀵艰埅鏍忔粴鍔ㄦ晥鏋�
+      var navbar = document.getElementById('navbar');
+      window.addEventListener('scroll', function () {
+        if (window.scrollY > 50) {
+          navbar.classList.add('shadow-md');
+          navbar.classList.remove('shadow-sm');
+        } else {
+          navbar.classList.remove('shadow-md');
+          navbar.classList.add('shadow-sm');
+        }
+      });
+
+      // 杩斿洖椤堕儴鎸夐挳
+      var backToTopButton = document.getElementById('back-to-top');
+      window.addEventListener('scroll', function () {
+        if (window.scrollY > 300) {
+          backToTopButton.classList.remove('opacity-0', 'invisible');
+          backToTopButton.classList.add('opacity-100', 'visible');
+        } else {
+          backToTopButton.classList.add('opacity-0', 'invisible');
+          backToTopButton.classList.remove('opacity-100', 'visible');
+        }
+      });
+      backToTopButton.addEventListener('click', function () {
+        window.scrollTo({
+          top: 0,
+          behavior: 'smooth'
+        });
+      });
+
+      // 骞虫粦婊氬姩
+      document.querySelectorAll('a[href^="#"]').forEach(function (anchor) {
+        anchor.addEventListener('click', function (e) {
+          e.preventDefault();
+          var targetId = this.getAttribute('href');
+          if (targetId === '#') return;
+          var targetElement = document.querySelector(targetId);
+          if (targetElement) {
+            targetElement.scrollIntoView({
+              behavior: 'smooth'
+            });
+          }
+        });
+      });
+
+      // 琛ㄥ崟鎻愪氦澶勭悊
+      var form = document.querySelector('form');
+      if (form) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+
+          // 杩欓噷鍙�浠ユ坊鍔犺〃鍗曢獙璇佸拰鎻愪氦閫昏緫
+          alert('鎰熻阿鎮ㄧ殑璇�浠凤紝鎴戜滑灏嗗敖蹇�涓庢偍鑱旂郴锛�');
+          form.reset();
+        });
+      }
+    });</script>
+</body>
+
+</html>

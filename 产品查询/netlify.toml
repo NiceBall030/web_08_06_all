@@ -1,0 +1,4 @@
+[[redirects]]
+from = "/api/*"
+to = "http://100.68.153.175:3000/api/:splat"
+status = 200

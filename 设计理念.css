@@ -1,0 +1,587 @@
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    margin: 0;
+    background-color: #f9f9f9;
+    color: #333;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    /* padding: 40px 20px; */
+}
+
+
+
+/* 导航栏 */
+.header {
+    position: sticky;
+    top: 0;
+    width: 100%;
+    background-color: var(--color-light);
+    z-index: 1000;
+    padding: 20px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.navbar__logo {
+    font-family: var(--font-heading);
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: var(--color-dark);
+    text-decoration: none;
+}
+
+.navbar__menu {
+    list-style: none;
+    display: flex;
+    gap: 2.5rem;
+    margin: 0;
+    padding: 0;
+}
+
+.navbar__menu a {
+    text-decoration: none;
+    color: var(--color-dark);
+    font-weight: bold;
+    font-size: 1rem;
+}
+
+/* 介绍区域 */
+.container-sj {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 20px;
+
+
+}
+
+.introduction {
+    padding: 100px 0;
+    background-color: var(--color-light);
+}
+
+.intro-content {
+    max-width: 600px;
+    position: relative;
+    padding-left: 40px;
+}
+
+.intro-content::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 10px;
+    bottom: 10px;
+    width: 4px;
+    background-color: var(--color-dark);
+}
+
+.intro-content__title {
+    font-family: var(--font-heading);
+    font-size: 3rem;
+    font-weight: bold;
+    line-height: 1.4;
+    margin: 0 0 20px 0;
+}
+
+.intro-content__description {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    margin: 0 0 30px 0;
+}
+
+.intro-content__link {
+    color: var(--color-dark);
+    text-decoration: underline;
+    font-weight: bold;
+}
+
+/* Banner 和轮播样式 */
+.banner {
+    position: relative;
+    height: 100vh;
+    background-color: #f8f9fa;
+    overflow: hidden;
+}
+
+/* 整体容器 */
+.carousel-container {
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+/* 轮播容器 */
+.carousel {
+    position: relative;
+    width: 80%;
+    height: 50%;
+    overflow: hidden;
+}
+
+.carousel-inner {
+    display: flex;
+    height: 100%;
+    gap: 30px;
+    transition: transform 0.8s cubic-bezier(0.22, 0.61, 0.36, 1);
+    will-change: transform;
+}
+
+/* 每张图片作为卡片 */
+.carousel-item {
+    background-size: cover;
+    background-position: center;
+    height: 350px;
+    min-width: 350px;
+    opacity: 0.7;
+    border-radius: 15px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+    transition: all 0.8s ease;
+    transform: scale(0.9);
+    filter: brightness(0.9);
+}
+
+.carousel-item.active {
+    opacity: 1;
+    transform: scale(1.05);
+    filter: brightness(1.1);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.35);
+    z-index: 2;
+}
+
+/* 控制按钮 */
+.carousel-control-prev,
+.carousel-control-next {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 32px;
+    color: white;
+    background: rgba(0, 0, 0, 0.6);
+    border: none;
+    border-radius: 50%;
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 10;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(2px);
+}
+
+.carousel-control-prev:hover,
+.carousel-control-next:hover {
+    background: rgba(0, 0, 0, 0.8);
+    transform: translateY(-50%) scale(1.1);
+}
+
+/* 左右按钮的位置 */
+.carousel-control-prev {
+    left: 5%;
+}
+
+.carousel-control-next {
+    right: 5%;
+}
+
+/* 指示器样式 */
+.carousel-indicators {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 10px;
+    z-index: 10;
+}
+
+.indicator {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.5);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.indicator.active {
+    background: white;
+    transform: scale(1.3);
+}
+
+
+
+
+
+/* 可选：文字叠加样式 */
+/* .banner-content {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: white;
+    text-align: center;
+    z-index: 1;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+} */
+
+.section__title {
+    font-family: var(--font-heading);
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+}
+
+/* 其他区块 */
+.section {
+    padding: 80px 0;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.btn {
+    display: inline-block;
+    padding: 12px 24px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 700;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.btn--primary {
+    background-color: var(--color-primary);
+    color: var(--color-light);
+}
+
+.btn--primary:hover {
+    transform: translateY(-2px);
+    background-color: #d62839;
+}
+
+/* 理念介绍区 */
+.philosophy-card {
+    background: var(--gradient-tech);
+    color: var(--color-light);
+    padding: 40px;
+    border-radius: 8px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.philosophy-card p {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    margin: 0 0 30px 0;
+}
+
+.philosophy-card__details {
+    opacity: 0;
+    transition: opacity 0.5s ease;
+}
+
+.philosophy-card:hover .philosophy-card__details {
+    opacity: 1;
+}
+
+
+
+.section__title {
+    text-align: center;
+    margin-bottom: 50px;
+    font-size: 2.5rem;
+    color: #2c3e50;
+    position: relative;
+    padding-bottom: 15px;
+}
+
+.section__title::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 4px;
+    background: linear-gradient(90deg, #3498db, #2ecc71);
+    border-radius: 2px;
+}
+
+.section__subtitle {
+    text-align: center;
+    max-width: 700px;
+    margin: -30px auto 50px;
+    font-size: 1.1rem;
+    color: #7f8c8d;
+    font-weight: 300;
+}
+
+/* 案例研究区 */
+.case-study-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 30px;
+}
+
+.card {
+    background-color: white;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    position: relative;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    height: 380px;
+}
+
+.card:hover {
+    transform: translateY(-15px);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+}
+
+.card__image {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    display: block;
+    transition: all 0.5s ease;
+}
+
+.card:hover .card__image {
+    filter: brightness(0.7);
+}
+
+.card__content {
+    padding: 25px;
+    position: relative;
+}
+
+.card__title {
+    font-size: 1.4rem;
+    margin-bottom: 15px;
+    color: #2c3e50;
+    position: relative;
+    padding-bottom: 10px;
+}
+
+.card__title::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 50px;
+    height: 3px;
+    background: linear-gradient(90deg, #3498db, #2ecc71);
+    border-radius: 2px;
+}
+
+.card__details {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.6s cubic-bezier(0.215, 0.61, 0.355, 1);
+    opacity: 0;
+    transform: translateY(10px);
+}
+
+.card:hover .card__details {
+    max-height: 500px;
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.card__details p {
+    margin-bottom: 12px;
+    color: #555;
+    line-height: 1.7;
+}
+
+.card__details strong {
+    color: #2c3e50;
+    font-weight: 600;
+}
+
+.card__icon {
+    position: absolute;
+    top: -25px;
+    right: 25px;
+    width: 50px;
+    height: 50px;
+    background: linear-gradient(135deg, #3498db, #2ecc71);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1.5rem;
+    box-shadow: 0 5px 15px rgba(52, 152, 219, 0.4);
+    transition: all 0.3s ease;
+}
+
+.card:hover .card__icon {
+    transform: rotate(15deg) scale(1.1);
+}
+
+.card__badge {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    background: linear-gradient(90deg, #e74c3c, #e67e22);
+    color: white;
+    padding: 6px 15px;
+    border-radius: 30px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    z-index: 2;
+    box-shadow: 0 4px 10px rgba(231, 76, 60, 0.3);
+}
+
+.card__category {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 5px 12px;
+    background: #f1f8ff;
+    border-radius: 30px;
+    color: #3498db;
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+.card__stats {
+    display: flex;
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 1px solid #eee;
+}
+
+.stat {
+    flex: 1;
+    text-align: center;
+    color: #7f8c8d;
+    font-size: 0.9rem;
+}
+
+.stat i {
+    display: block;
+    font-size: 1.2rem;
+    margin-bottom: 5px;
+    color: #3498db;
+}
+
+.footer-note {
+    text-align: center;
+    margin-top: 50px;
+    color: #7f8c8d;
+    font-size: 0.95rem;
+}
+
+.footer-note i {
+    color: #e74c3c;
+    margin: 0 5px;
+}
+
+
+
+
+/* 团队成员区 */
+.team-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+    text-align: center;
+}
+
+.team-member__photo {
+    border-radius: 50%;
+    margin-bottom: 15px;
+}
+
+.team-member img {
+    width: 100%;
+    height: 80%;
+    object-fit: cover;
+}
+
+/* 页脚 */
+.footer {
+    background-color: #2c3e50;
+    color: var(--color-light);
+    padding: 40px 0;
+}
+
+.footer__content {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.footer__copyright {
+    text-align: center;
+    border-top: 1px solid #4a627a;
+    padding-top: 20px;
+}
+
+/*
+  为导航栏的背景颜色和阴影添加平滑过渡效果。
+  这个 transition 应该应用在导航栏本身上，
+  确保您 HTML 中 header 的 class 包含 transition-all 和 duration-300。
+*/
+#navbar {
+    transition: background-color 1s ease-in-out, box-shadow 1s ease-in-out;
+}
+
+/*
+  这是滚动后应用的类
+  它会将背景设置为白色，并添加一个细微的底部阴影
+*/
+.navbar-scrolled {
+    background-color: #ffffff !important;
+    /* 使用 !important 确保覆盖 Tailwind 的 bg-transparent */
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    /* 可选：添加阴影以增强效果 */
+}
+
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    /* .navbar__menu {
+        display: none;
+    }
+
+    .banner__title {
+        font-size: 2.5rem;
+    } */
+
+    .carousel {
+        height: 250px;
+        /* 屏幕较小时减少高度 */
+    }
+}
+
+/* 响应式设计：屏幕较小时，设置为两列或一列 */
+@media (max-width: 1024px) {
+    .case-study-grid {
+        grid-template-columns: repeat(2, 1fr);
+        /* 屏幕宽度小于1024px时显示两列 */
+    }
+}
+
+@media (max-width: 768px) {
+    .case-study-grid {
+        grid-template-columns: 1fr;
+        /* 屏幕宽度小于768px时显示一列 */
+    }
+
+    .section__title {
+        font-size: 2rem;
+    }
+}

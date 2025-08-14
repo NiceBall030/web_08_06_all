@@ -1,0 +1,328 @@
+/* style.css */
+
+/* --- 全局和基础样式 --- */
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+    margin: 0;
+    background-color: #f4f4f4;
+    color: #333;
+}
+
+.container-cp {
+    display: flex;
+    max-width: 1200px;
+    margin: 20px auto;
+    padding: 0 15px;
+    gap: 20px;
+    /* 两栏之间的间距 */
+
+}
+
+/* --- 左侧边栏 --- */
+.sidebar {
+    flex: 0 0 220px;
+    /* 不伸缩，不收缩，基础宽度 220px */
+    background-color: #fff;
+    padding: 15px;
+    border: 1px solid #e0e0e0;
+    border-radius: 4px;
+    height: fit-content;
+}
+
+.category-box h3 {
+    margin-top: 0;
+    font-size: 16px;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 10px;
+}
+
+.category-list,
+.filter-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.category-list a,
+.filter-list a {
+    display: block;
+    padding: 8px 10px;
+    text-decoration: none;
+    color: #333;
+    font-size: 14px;
+    border-radius: 4px;
+    transition: background-color 0.2s;
+}
+
+.category-list a:hover,
+.filter-list a:hover {
+    background-color: #f0f0f0;
+}
+
+/* 高亮显示当前选中的分类 */
+.category-list a.active {
+    background-color: #e3f2fd;
+    color: #007bff;
+    font-weight: bold;
+}
+
+.filter-box {
+    margin-top: 20px;
+}
+
+/* --- 右侧主内容区 --- */
+.main-content {
+    flex: 1;
+    /* 占据剩余所有空间 */
+}
+
+.content-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #fff;
+    padding: 15px;
+    border: 1px solid #e0e0e0;
+    border-radius: 4px;
+    margin-bottom: 20px;
+}
+
+.content-header h2 {
+    margin: 0;
+    font-size: 18px;
+}
+
+.view-switchers i {
+    font-size: 20px;
+    color: #888;
+    margin-left: 10px;
+    cursor: pointer;
+}
+
+.view-switchers i.active {
+    color: #007bff;
+}
+
+/* --- 产品网格布局 --- */
+.product-grid {
+    display: grid;
+    /* 响应式网格：自动填充，每列最小220px，最大1fr */
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+/* --- 产品卡片样式 --- */
+.product-card {
+    background-color: #fff;
+    border: 1px solid #e0e0e0;
+    border-radius: 4px;
+    overflow: hidden;
+    transition: box-shadow 0.3s;
+    display: flex;
+    flex-direction: column;
+}
+
+.product-card:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.product-image {
+    position: relative;
+    width: 100%;
+    padding-top: 100%;
+    /* 保持1:1的宽高比 */
+}
+
+.product-image img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    /* 保证图片不变形 */
+}
+
+/* 视频播放图标 */
+.play-icon {
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    background-color: rgba(0, 0, 0, 0.5);
+    color: white;
+    padding: 5px 8px;
+    border-radius: 12px;
+    font-size: 12px;
+}
+
+.product-info {
+    padding: 15px;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.product-info p {
+    margin: 0 0 10px 0;
+}
+
+.product-title {
+    font-size: 24px;
+    color: #ee2727;
+    line-height: 1.4;
+    height: 3.0em;
+    /* 限制标题最多显示两行 */
+    overflow: hidden;
+}
+
+.product-price {
+    font-size: 18px;
+    font-weight: bold;
+    color: #ff5722;
+}
+
+.product-moq {
+    font-size: 18px;
+    color: #0f6fdc;
+}
+
+.product-sold {
+    font-size: 12px;
+    color: #757575;
+    margin-top: auto;
+    /* 将销量信息推到底部 */
+}
+
+.chat-button {
+    display: block;
+    width: calc(100% - 30px);
+    /* 减去父元素的padding */
+    margin: 15px auto 15px;
+    padding: 10px;
+    background-color: #fff;
+    color: #007bff;
+    border: 1px solid #007bff;
+    border-radius: 4px;
+    text-align: center;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.chat-button:hover {
+    background-color: #007bff;
+    color: #fff;
+}
+
+/* --- 强制三列布局 --- */
+.product-grid {
+    /* 将 auto-fill 替换为固定的 3，实现一行三列 */
+    grid-template-columns: repeat(3, 1fr);
+}
+
+
+/* --- 搜索框样式 --- */
+.search-form {
+    flex-grow: 1;
+    /* 让搜索表单占据更多空间 */
+    display: flex;
+    margin-right: 20px;
+}
+
+.search-form input {
+    width: 100%;
+    padding: 8px 12px;
+    border: 1px solid #ccc;
+    border-radius: 4px 0 0 4px;
+    outline: none;
+    font-size: 14px;
+}
+
+.search-form input:focus {
+    border-color: #007bff;
+}
+
+.search-form button {
+    padding: 8px 15px;
+    border: 1px solid #007bff;
+    background-color: #007bff;
+    color: white;
+    cursor: pointer;
+    border-radius: 0 4px 4px 0;
+    font-size: 14px;
+    transition: background-color 0.2s;
+}
+
+.search-form button:hover {
+    background-color: #0056b3;
+}
+
+
+/* --- 分页控制样式 --- */
+.pagination-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px 0;
+    margin-top: 20px;
+}
+
+.pagination-button {
+    padding: 10px 18px;
+    margin: 0 5px;
+    border: 1px solid #ddd;
+    background-color: #fff;
+    cursor: pointer;
+    border-radius: 4px;
+    font-weight: bold;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.pagination-button:hover:not(:disabled) {
+    background-color: #007bff;
+    color: white;
+    border-color: #007bff;
+}
+
+.pagination-button:disabled {
+    background-color: #f0f0f0;
+    color: #aaa;
+    cursor: not-allowed;
+}
+
+.page-info {
+    margin: 0 15px;
+    font-size: 16px;
+    color: #555;
+}
+
+/*
+  为导航栏的背景颜色和阴影添加平滑过渡效果。
+  这个 transition 应该应用在导航栏本身上，
+  确保您 HTML 中 header 的 class 包含 transition-all 和 duration-300。
+*/
+#navbar {
+    transition: background-color 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+    /* --- 导航栏冻结核心样式 --- */
+    position: sticky;
+    /* 关键：让元素变为粘性定位 */
+    top: 0;
+    /* 关键：当滚动到顶部时开始固定 */
+    width: 100%;
+    /* 确保导航栏横跨整个页面 */
+    z-index: 1000;
+    /* 确保它在页面其他内容之上 */
+    /* background-color: #ffffff; */
+    /* 为了更好的用户体验，初始就给一个白色背景 */
+}
+
+/*
+  这是滚动后应用的类
+  它会将背景设置为白色，并添加一个细微的底部阴影
+*/
+.navbar-scrolled {
+    background-color: #ffffff !important;
+    /* 使用 !important 确保覆盖 Tailwind 的 bg-transparent */
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    /* 可选：添加阴影以增强效果 */
+}
