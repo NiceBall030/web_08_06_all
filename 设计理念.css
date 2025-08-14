@@ -54,21 +54,34 @@ body {
 }
 
 /* 介绍区域 */
+/* --- 修改后的代码 --- */
+
 .container-sj {
     max-width: 1200px;
     margin: 0 auto;
     padding: 40px 20px;
-
-
 }
 
+/* 1. 让整个区域更高，并实现内容垂直居中 */
 .introduction {
+    /* 使用视口高度单位，确保该区域至少占屏幕高度的70% */
+    min-height: 70vh;
+
+    /* 使用Flex布局来轻松实现垂直居中 */
+    display: flex;
+    align-items: center;
+
+    /* 保留原有的上下内边距，以防内容过多时贴边 */
     padding: 100px 0;
-    background-color: var(--color-light);
+    background-color: white;
+    /* 假设背景色是白色 */
 }
 
+/* 2. 让文案区域更宽 */
 .intro-content {
-    max-width: 600px;
+    /* 将最大宽度从600px增加到其父容器的70%，更具伸缩性 */
+    max-width: 70%;
+
     position: relative;
     padding-left: 40px;
 }
@@ -80,14 +93,17 @@ body {
     top: 10px;
     bottom: 10px;
     width: 4px;
-    background-color: var(--color-dark);
+    background-color: #333;
+    /* 假设颜色变量为深灰色 */
 }
 
+/* 3. 适度增大标题字号以匹配新空间 */
 .intro-content__title {
     font-family: var(--font-heading);
-    font-size: 3rem;
+    /* 增大字号，使其更具冲击力 */
+    font-size: 4rem;
     font-weight: bold;
-    line-height: 1.4;
+    line-height: 1.3;
     margin: 0 0 20px 0;
 }
 
@@ -98,127 +114,153 @@ body {
 }
 
 .intro-content__link {
-    color: var(--color-dark);
+    color: #333;
+    /* 假设颜色变量为深灰色 */
     text-decoration: underline;
     font-weight: bold;
 }
 
-/* Banner 和轮播样式 */
+/* --- 结束修改 --- */
+
+/* --- 优化后的 Banner 和轮播样式 --- */
+
+/* 1. 为整个区域添加深色渐变背景，提升质感 */
 .banner {
     position: relative;
     height: 100vh;
-    background-color: #f8f9fa;
+    background: linear-gradient(180deg, #ffffff 0%, #bbd0e4 100%);
     overflow: hidden;
 }
 
-/* 整体容器 */
+/* 2. 容器依然使用Flex布局实现居中 */
 .carousel-container {
     width: 100%;
-    height: 100vh;
+    height: 100%;
+    /* 改为 100% 即可，因为它父级已有高度 */
     display: flex;
     justify-content: center;
     align-items: center;
     overflow: hidden;
 }
 
-/* 轮播容器 */
+/* 3. 轮播容器 - 这是居中问题的核心修复 */
 .carousel {
     position: relative;
     width: 80%;
-    height: 50%;
-    overflow: hidden;
+    /* 关键修复：让高度由内容决定，而不是百分比 */
+    height: 350px;
+    /* 增加透视，为子元素的3D效果做准备 */
+    perspective: 1000px;
 }
 
+/* 4. 轮播内部轨道 - 样式基本不变 */
 .carousel-inner {
     display: flex;
     height: 100%;
-    gap: 30px;
+    gap: 20px;
+    /* 稍微减小间距 */
     transition: transform 0.8s cubic-bezier(0.22, 0.61, 0.36, 1);
     will-change: transform;
+    /* 启用3D空间 */
+    transform-style: preserve-3d;
 }
 
-/* 每张图片作为卡片 */
+/* 5. 轮播项 - 改进非激活状态，创造焦点 */
 .carousel-item {
     background-size: cover;
     background-position: center;
-    height: 350px;
+    height: 100%;
     min-width: 350px;
-    opacity: 0.7;
     border-radius: 15px;
-    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
-    transition: all 0.8s ease;
+
+    /* 改进的非激活样式：更暗、模糊、低饱和度 */
+    opacity: 0.5;
     transform: scale(0.9);
-    filter: brightness(0.9);
+    filter: blur(2px) grayscale(50%);
+    box-shadow: none;
+    /* 非激活时去掉阴影，让主体更突出 */
+
+    transition: all 0.8s ease;
 }
 
+/* 6. 激活项的样式 - 保持清晰和突出 */
 .carousel-item.active {
     opacity: 1;
     transform: scale(1.05);
-    filter: brightness(1.1);
+    /* 稍微放大，更有冲击力 */
+    filter: none;
+    /* 移除所有滤镜效果 */
     box-shadow: 0 15px 40px rgba(0, 0, 0, 0.35);
     z-index: 2;
 }
 
-/* 控制按钮 */
+/* 7. 控制按钮 - 样式微调，位置优化 */
 .carousel-control-prev,
 .carousel-control-next {
     position: absolute;
     top: 50%;
     transform: translateY(-50%);
-    font-size: 32px;
+    font-size: 28px;
     color: white;
-    background: rgba(0, 0, 0, 0.6);
+    background: rgba(0, 0, 0, 0.4);
     border: none;
     border-radius: 50%;
-    width: 60px;
-    height: 60px;
+    width: 50px;
+    height: 50px;
     display: flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
     z-index: 10;
     transition: all 0.3s ease;
-    backdrop-filter: blur(2px);
+    backdrop-filter: blur(3px);
+    /* 增加毛玻璃效果 */
 }
 
 .carousel-control-prev:hover,
 .carousel-control-next:hover {
-    background: rgba(0, 0, 0, 0.8);
+    background: rgba(0, 0, 0, 0.7);
     transform: translateY(-50%) scale(1.1);
 }
 
-/* 左右按钮的位置 */
+/* 优化按钮位置，使其更贴近80%宽度的轮播主体 */
 .carousel-control-prev {
-    left: 5%;
+    left: calc(10% - 60px);
+    /* 10%是轮播区域左侧的空白，再向左移动一点 */
 }
 
 .carousel-control-next {
-    right: 5%;
+    right: calc(10% - 60px);
+    /* 10%是轮播区域右侧的空白，再向右移动一点 */
 }
 
-/* 指示器样式 */
+/* 8. 指示器样式 - 稍微调大并增加间距 */
 .carousel-indicators {
     position: absolute;
-    bottom: 20px;
+    bottom: 30px;
+    /* 增加与底部的距离 */
     left: 50%;
     transform: translateX(-50%);
     display: flex;
-    gap: 10px;
+    gap: 12px;
     z-index: 10;
 }
 
 .indicator {
-    width: 14px;
-    height: 14px;
+    width: 12px;
+    height: 12px;
     border-radius: 50%;
-    background: rgba(255, 255, 255, 0.5);
+    background: rgba(255, 255, 255, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    /* 增加一个细边框 */
     cursor: pointer;
     transition: all 0.3s ease;
 }
 
 .indicator.active {
     background: white;
-    transform: scale(1.3);
+    transform: scale(1.2);
+    border-color: white;
 }
 
 
@@ -332,6 +374,7 @@ body {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
     gap: 30px;
+    align-items: start;
 }
 
 .card {
@@ -341,7 +384,10 @@ body {
     overflow: hidden;
     position: relative;
     transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-    height: 380px;
+    /* height: 380px; */
+    min-height: 380px;
+    /* <-- 添加这一行 */
+    overflow: hidden;
 }
 
 .card:hover {
@@ -509,6 +555,57 @@ body {
     width: 100%;
     height: 80%;
     object-fit: cover;
+}
+
+.card__overlay {
+    /* 1. 定位：绝对定位于卡片内部，覆盖图片区域 */
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 220px;
+    /* 与 .card__image 的高度保持一致 */
+
+    /* 2. 外观：深色半透明背景 */
+    background-color: rgba(44, 62, 80, 0.85);
+    /* 使用您网站现有色调，增加透明度 */
+
+    /* 3. 内容布局：让文字垂直水平居中 */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+    box-sizing: border-box;
+    /* 确保内边距不会撑大元素 */
+
+    /* 4. 初始状态：默认完全透明，不可见 */
+    opacity: 0;
+
+    /* 5. 动画效果：为透明度变化添加平滑过渡 */
+    transition: opacity 0.35s ease-in-out;
+    z-index: 1;
+    /* 确保遮罩层在图片之上 */
+}
+
+/* 鼠标悬停在卡片上时，显示遮罩层 */
+.card:hover .card__overlay {
+    opacity: 1;
+    /* 变为完全不透明 */
+}
+
+/* 遮罩层内部文字的样式 */
+.card__overlay-text {
+    color: white;
+    text-align: center;
+    font-size: 1rem;
+    line-height: 1.6;
+    font-weight: 300;
+}
+
+/* 移除原有的图片变暗效果，因为现在被遮罩层替代了 */
+.card:hover .card__image {
+    filter: none;
+    /* 或者直接删除 .card:hover .card__image 这条规则 */
 }
 
 /* 页脚 */
